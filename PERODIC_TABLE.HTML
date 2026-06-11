@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>⬡ COSMIC PERIODIC TABLE — ADVANCED NEBULA EDITION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       COSMIC PERIODIC TABLE — Enhanced Design + ADVANCED FEATURES
+       ============================================================ */
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --header-height: 5rem;
+      --padding: 1rem;
+      --br: 0.5rem;
+      --cosmos-void: #02050f;
+      --cosmos-deep: #060d1f;
+      --cosmos-glass: rgba(15, 30, 54, 0.6);
+      --neon-blue: #40b4ff;
+      --neon-cyan: #00f5ff;
+      --neon-purple: #b06fff;
+      --neon-green: #39ff95;
+      --fg-1: #d8eeff;
+      --fg-4: #2d4d70;
+
+      /* color tokens (same as original) */
+      --red-1: #ff5263; --red-2: #c23f4d; --red-3: #8a2835; --red-4: #3d151c; --red-5: #250c11;
+      --corail-1: #ff7a45; --corail-2: #c25c35; --corail-3: #8a4128; --corail-4: #3d2218; --corail-5: #25150e;
+      --orange-1: #ffad35; --orange-2: #c28428; --orange-3: #8a5d1e; --orange-4: #3d2f12; --orange-5: #251d0b;
+      --yellow-1: #ffe135; --yellow-2: #c2ab28; --yellow-3: #8a791e; --yellow-4: #3d3a12; --yellow-5: #25230b;
+      --citrus-1: #e8f040; --citrus-2: #b0b830; --citrus-3: #7c8224; --citrus-4: #383d15; --citrus-5: #21250c;
+      --lime-1: #9dff5a; --lime-2: #78c044; --lime-3: #548830; --lime-4: #2a3f1e; --lime-5: #192614;
+      --green-1: #55ff80; --green-2: #41c062; --green-3: #2e8844; --green-4: #1a3d27; --green-5: #102518;
+      --emerald-1: #40f090; --emerald-2: #32b86d; --emerald-3: #24824e; --emerald-4: #153d2e; --emerald-5: #0d251d;
+      --turquoise-1: #40ffcf; --turquoise-2: #32c09c; --turquoise-3: #24886f; --turquoise-4: #153d3a; --turquoise-5: #0d2522;
+      --cyan-1: #20f5e8; --cyan-2: #1abcb1; --cyan-3: #13857e; --cyan-4: #0d3d3a; --cyan-5: #082523;
+      --sega-1: #00e5ff; --sega-2: #00afc0; --sega-3: #007d88; --sega-4: #003a40; --sega-5: #002428;
+      --sky-1: #40c5ff; --sky-2: #3096c0; --sky-3: #226a88; --sky-4: #123040; --sky-5: #0b1e28;
+      --indigo-1: #8080ff; --indigo-2: #6262c0; --indigo-3: #454588; --indigo-4: #222240; --indigo-5: #151528;
+      --lavender-1: #bb80ff; --lavender-2: #9062c0; --lavender-3: #654588; --lavender-4: #312240; --lavender-5: #1e1528;
+    }
+
+    html, body {
+      background-color: var(--cosmos-void);
+      color: var(--fg-1);
+      font-family: 'Share Tech Mono', monospace;
+      height: 100%;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
+    #starfield { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    #vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(2,5,15,0.65) 100%); }
+    #scanline { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+    #scanline::after { content: ''; position: absolute; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, rgba(64,180,255,0.2), rgba(64,180,255,0.5), rgba(64,180,255,0.2), transparent); animation: scanMove 9s linear infinite; }
+    @keyframes scanMove { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
+
+    /* CONTROLS & PANELS */
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      width: 100%;
+      height: var(--header-height);
+      padding: 0.6rem 1rem;
+      background: linear-gradient(180deg, rgba(6,13,31,0.95) 0%, rgba(6,13,31,0.7) 80%, transparent 100%);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(64,180,255,0.2);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(10, 22, 45, 0.7);
+      border: 1px solid rgba(64,180,255,0.25);
+      border-radius: 2rem;
+      padding: 0.2rem 0.6rem;
+    }
+
+    .controls button {
+      background: transparent;
+      color: #8caacf;
+      border-radius: 2rem;
+      height: 2rem;
+      padding: 0 1rem;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .controls button.is-active {
+      background: linear-gradient(135deg, rgba(64,180,255,0.3), rgba(0,245,255,0.1));
+      color: var(--neon-cyan);
+      border: 1px solid rgba(64,180,255,0.6);
+      box-shadow: 0 0 12px var(--neon-cyan);
+    }
+
+    /* SEARCH & STATS */
+    .search-stats {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(2,5,15,0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 0.2rem 1rem;
+      border: 1px solid rgba(64,180,255,0.3);
+    }
+
+    .search-stats input {
+      background: rgba(0,0,0,0.5);
+      border: 1px solid var(--neon-blue);
+      border-radius: 1.5rem;
+      padding: 0.4rem 0.8rem;
+      font-family: 'Share Tech Mono', monospace;
+      color: white;
+      font-size: 0.7rem;
+      width: 160px;
+      outline: none;
+    }
+
+    .search-stats input::placeholder { color: #6f9fd3; }
+    .stats-badge {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.65rem;
+      color: var(--neon-cyan);
+      background: rgba(0,0,0,0.5);
+      padding: 0.2rem 0.7rem;
+      border-radius: 2rem;
+    }
+    .reset-filter {
+      background: rgba(255,80,100,0.2);
+      border: 1px solid #ff5263;
+      color: #ff7a8f;
+      padding: 0.2rem 0.8rem;
+      border-radius: 2rem;
+      font-size: 0.6rem;
+      cursor: pointer;
+    }
+
+    /* DETAILS PANEL (ADVANCED) */
+    .details-panel {
+      position: fixed;
+      right: 1.2rem;
+      top: 6rem;
+      width: 280px;
+      background: rgba(6, 12, 28, 0.9);
+      backdrop-filter: blur(16px);
+      border-radius: 1rem;
+      border: 1px solid rgba(64,180,255,0.4);
+      box-shadow: 0 0 40px rgba(0,0,0,0.6), 0 0 12px rgba(64,180,255,0.3);
+      padding: 1rem;
+      z-index: 25;
+      transition: all 0.3s ease;
+      font-family: 'Share Tech Mono', monospace;
+      pointer-events: auto;
+    }
+    .details-panel.hidden { opacity: 0; visibility: hidden; transform: translateX(50px); pointer-events: none; }
+    .details-panel h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.2rem;
+      border-bottom: 1px solid var(--neon-blue);
+      margin-bottom: 0.5rem;
+      color: var(--neon-cyan);
+    }
+    .details-panel .prop { display: flex; justify-content: space-between; margin-top: 0.4rem; font-size: 0.7rem; }
+    .details-panel .prop span:first-child { color: #89b9f0; }
+    .details-panel .close-panel {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: none;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+    }
+    .element-badge { background: rgba(64,180,255,0.2); border-radius: 0.4rem; padding: 0.2rem; text-align: center; margin-top: 0.5rem; }
+
+    /* AUTO-ROTATE TOGGLE */
+    .auto-rotate-btn {
+      background: rgba(0,0,0,0.6);
+      border: 1px solid var(--neon-green);
+      color: var(--neon-green);
+    }
+
+    /* SCENE */
+    #scene { position: fixed; transform-style: preserve-3d; inset: 0; padding-top: 5rem; z-index: 5; }
+    #scene-content { pointer-events: none; position: absolute; inset: 0; transform-style: preserve-3d; }
+    #scene-content[data-layout="table"] { display: grid; grid-template-columns: repeat(18, 3.6rem); gap: 0.28rem; place-content: center; }
+
+    /* ELEMENT CARDS */
+    .element {
+      overflow: hidden;
+      pointer-events: auto;
+      --w: 3.6rem;
+      --h: 4.1rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      width: var(--w);
+      height: var(--h);
+      border-radius: 0.3rem;
+      padding: 0.3rem 0.25rem;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      background: var(--color-5);
+      border: 1px solid var(--color-3);
+      color: var(--color-1);
+      transition: all 0.2s;
+      box-shadow: 0 0 0px var(--color-3);
+    }
+    .element.filtered-out { opacity: 0.22; filter: blur(1px); pointer-events: none; transition: 0.2s; }
+    .element-number { font-size: 0.48rem; align-self: flex-end; opacity: 0.7; }
+    .element-symbol { font-size: 1.45rem; font-weight: 700; font-family: 'Orbitron', monospace; }
+    .element-title { font-size: 0.48rem; text-align: center; }
+    .element-description { display: none; }
+    .element.is-expanded { --w: 13rem; --h: 13rem; z-index: 100; padding: 1rem; align-items: flex-start; box-shadow: 0 0 40px var(--color-3); }
+    .element.is-expanded .element-description { display: block; font-size: 0.58rem; margin-top: 0.5rem; }
+
+    /* cylinder/sphere/grid absolute positioning */
+    #scene-content[data-layout="cylinder"] .element,
+    #scene-content[data-layout="sphere"] .element,
+    #scene-content[data-layout="helix"] .element,
+    #scene-content[data-layout="grid"] .element {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      margin-left: calc(var(--w) * -0.5);
+      margin-top: calc(var(--h) * -0.5);
+    }
+
+    .credits { text-align: center; position: fixed; bottom: 0; width: 100%; z-index: 10; font-size: 0.6rem; padding: 1rem; color: #2a4e77; background: linear-gradient(0deg, rgba(2,5,15,0.9), transparent); }
+    #hud-corner { position: fixed; bottom: 5rem; left: 1rem; z-index: 10; font-size: 0.55rem; color: #4f7aa3; pointer-events: none; }
+    [data-color="0"] { --color-1:var(--red-1); --color-3:var(--red-3); --color-4:var(--red-4); --color-5:var(--red-5); }
+    [data-color="1"] { --color-1:var(--corail-1); --color-3:var(--corail-3); --color-4:var(--corail-4); --color-5:var(--corail-5); }
+    [data-color="2"] { --color-1:var(--orange-1); --color-3:var(--orange-3); --color-4:var(--orange-4); --color-5:var(--orange-5); }
+    [data-color="3"] { --color-1:var(--yellow-1); --color-3:var(--yellow-3); --color-4:var(--yellow-4); --color-5:var(--yellow-5); }
+    [data-color="4"] { --color-1:var(--citrus-1); --color-3:var(--citrus-3); --color-4:var(--citrus-4); --color-5:var(--citrus-5); }
+    [data-color="5"] { --color-1:var(--lime-1); --color-3:var(--lime-3); --color-4:var(--lime-4); --color-5:var(--lime-5); }
+    [data-color="6"] { --color-1:var(--green-1); --color-3:var(--green-3); --color-4:var(--green-4); --color-5:var(--green-5); }
+    [data-color="7"] { --color-1:var(--emerald-1); --color-3:var(--emerald-3); --color-4:var(--emerald-4); --color-5:var(--emerald-5); }
+    [data-color="8"] { --color-1:var(--turquoise-1); --color-3:var(--turquoise-3); --color-4:var(--turquoise-4); --color-5:var(--turquoise-5); }
+    [data-color="9"] { --color-1:var(--cyan-1); --color-3:var(--cyan-3); --color-4:var(--cyan-4); --color-5:var(--cyan-5); }
+    [data-color="10"] { --color-1:var(--sega-1); --color-3:var(--sega-3); --color-4:var(--sega-4); --color-5:var(--sega-5); }
+    [data-color="11"] { --color-1:var(--sky-1); --color-3:var(--sky-3); --color-4:var(--sky-4); --color-5:var(--sky-5); }
+    [data-color="12"] { --color-1:var(--indigo-1); --color-3:var(--indigo-3); --color-4:var(--indigo-4); --color-5:var(--indigo-5); }
+    [data-color="13"] { --color-1:var(--lavender-1); --color-3:var(--lavender-3); --color-4:var(--lavender-4); --color-5:var(--lavender-5); }
+  </style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div id="scanline"></div>
+<div id="vignette"></div>
+
+<div class="controls">
+  <div class="controls-group">
+    <button class="toggle is-active" id="table">TABLE</button>
+    <button class="toggle" id="sphere">SPHERE</button>
+    <button class="toggle" id="helix">HELIX</button>
+    <button class="toggle" id="grid">GRID</button>
+    <button class="toggle" id="cylinder">CYLINDER</button>
+  </div>
+  <div class="search-stats">
+    <input type="text" id="searchInput" placeholder="🔍 Search symbol/name/atomic...">
+    <span class="stats-badge" id="elementStats">118 / 118</span>
+    <button id="resetFilter" class="reset-filter">⟳ RESET</button>
+    <button id="autoRotateBtn" class="auto-rotate-btn" style="background:transparent;">🌀 AUTO</button>
+  </div>
+</div>
+
+<div id="scene">
+  <div id="scene-content" data-layout="table"></div>
+</div>
+
+<div id="hud-corner">
+  <span>ELEMENTS: 118</span>
+  <span id="hud-layout">LAYOUT: TABLE</span>
+  <span>⚡ SEARCH / DETAILS PANEL</span>
+</div>
+
+<div class="details-panel hidden" id="detailsPanel">
+  <button class="close-panel" id="closePanelBtn">✕</button>
+  <h3 id="panelSymbol">—</h3>
+  <div id="panelContent"></div>
+</div>
+
+<div class="credits">
+  ⬡ 3D transforms | Enhanced: SEARCH, CYLINDER LAYOUT, AUTO-ROTATE, DETAILS PANEL
+</div>
+
+<template id="element">
+  <button class="element" data-color="0">
+    <div class="element-number"></div>
+    <div class="element-symbol"></div>
+    <div class="element-title"></div>
+    <div class="element-description"></div>
+  </button>
+</template>
+
+<script type="importmap">
+  {
+    "imports": {
+      "animejs": "https://esm.sh/animejs@4.3.0"
+    }
+  }
+</script>
+
+<script type="module">
+  import { createLayout, utils, stagger, spring, createTimer, createAnimatable } from 'animejs';
+
+  // ELEMENT DATA (full dataset with atomic mass etc)
+  const ELEMENT_FIELDS = { SYMBOL:0, NAME:1, COLOR:2, COLUMN:3, ROW:4, ATOMIC_MASS:5, DENSITY:6, MELTING:7, BOILING:8 };
+  const ELEMENT_STRIDE = 9;
+  const rawElements = [
+    'H','Hydrogen',0,1,1,1.008,0.08988,-259.16,-252.88,
+    'He','Helium',1,18,1,4.0026022,0.1786,-272.2,-268.93,
+    'Li','Lithium',2,1,2,6.94,0.534,180.5,1329.85,'Be','Beryllium',3,2,2,9.01218315,1.85,1286.85,2468.85,
+    'B','Boron',4,13,2,10.81,2.08,2075.85,3926.85,'C','Carbon',0,14,2,12.011,1.821,null,null,
+    'N','Nitrogen',0,15,2,14.007,1.251,-210,-195.79,'O','Oxygen',0,16,2,15.999,1.429,-218.79,-182.96,
+    'F','Fluorine',0,17,2,18.9984031636,1.696,-219.67,-188.12,'Ne','Neon',1,18,2,20.17976,0.9002,-248.59,-246.05,
+    'Na','Sodium',2,1,3,22.989769282,0.968,97.79,882.94,'Mg','Magnesium',3,2,3,24.305,1.738,649.85,1089.85,
+    'Al','Aluminium',5,13,3,26.98153857,2.7,660.32,2469.85,'Si','Silicon',4,14,3,28.085,2.329,1413.85,3264.85,
+    'P','Phosphorus',0,15,3,30.9737619985,1.823,null,null,'S','Sulfur',0,16,3,32.06,2.07,115.21,444.65,
+    'Cl','Chlorine',0,17,3,35.45,3.2,-101.55,-34.04,'Ar','Argon',1,18,3,39.9481,1.784,-189.34,-185.85,
+    'K','Potassium',2,1,4,39.09831,0.862,63.55,758.85,'Ca','Calcium',3,2,4,40.0784,1.55,841.85,1483.85,
+    'Sc','Scandium',6,3,4,44.9559085,2.985,1540.85,2835.85,'Ti','Titanium',6,4,4,47.8671,4.506,1667.85,3286.85,
+    'V','Vanadium',6,5,4,50.94151,6,1909.85,3406.85,'Cr','Chromium',6,6,4,51.99616,7.19,1906.85,2670.85,
+    'Mn','Manganese',6,7,4,54.9380443,7.21,1245.85,2060.85,'Fe','Iron',6,8,4,55.8452,7.874,1537.85,2860.85,
+    'Co','Cobalt',6,9,4,58.9331944,8.9,1494.85,2926.85,'Ni','Nickel',6,10,4,58.69344,8.908,1454.85,2926.85,
+    'Cu','Copper',6,11,4,63.5463,8.96,1084.62,2561.85,'Zn','Zinc',5,12,4,65.382,7.14,419.53,906.85,
+    'Ga','Gallium',5,13,4,69.7231,5.91,29.76,2399.85,'Ge','Germanium',4,14,4,72.6308,5.323,938.25,2832.85,
+    'As','Arsenic',4,15,4,74.9215956,5.727,null,null,'Se','Selenium',0,16,4,78.9718,4.81,220.85,684.85,
+    'Br','Bromine',0,17,4,79.904,3.1028,-7.35,58.85,'Kr','Krypton',1,18,4,83.7982,3.749,-157.37,-153.22,
+    'Rb','Rubidium',2,1,5,85.46783,1.532,39.3,687.85,'Sr','Strontium',3,2,5,87.621,2.64,776.85,1376.85,
+    'Y','Yttrium',6,3,5,88.905842,4.472,1525.85,2929.85,'Zr','Zirconium',6,4,5,91.2242,6.52,1854.85,4376.85,
+    'Nb','Niobium',6,5,5,92.906372,8.57,2476.85,4743.85,'Mo','Molybdenum',6,6,5,95.951,10.28,2622.85,4638.85,
+    'Tc','Technetium',6,7,5,98,11,2156.85,4264.85,'Ru','Ruthenium',6,8,5,101.072,12.45,2333.85,4149.85,
+    'Rh','Rhodium',6,9,5,102.905502,12.41,1963.85,3694.85,'Pd','Palladium',6,10,5,106.421,12.023,1554.9,2962.85,
+    'Ag','Silver',6,11,5,107.86822,10.49,961.78,2161.85,'Cd','Cadmium',5,12,5,112.4144,8.65,321.07,766.85,
+    'In','Indium',5,13,5,114.8181,7.31,156.6,2071.85,'Sn','Tin',5,14,5,118.7107,7.365,231.93,2601.85,
+    'Sb','Antimony',4,15,5,121.7601,6.697,630.63,1634.85,'Te','Tellurium',4,16,5,127.603,6.24,449.51,987.85,
+    'I','Iodine',0,17,5,126.904473,4.933,113.7,184.25,'Xe','Xenon',1,18,5,131.2936,5.894,-111.75,-108.1,
+    'Cs','Cesium',2,1,6,132.905451966,1.93,28.55,670.85,'Ba','Barium',3,2,6,137.3277,3.51,726.85,1844.85,
+    'Hf','Hafnium',6,4,6,178.492,13.31,2232.85,4602.85,'Ta','Tantalum',6,5,6,180.947882,16.69,3016.85,5457.85,
+    'W','Tungsten',6,6,6,183.841,19.25,3421.85,5929.85,'Re','Rhenium',6,7,6,186.2071,21.02,3185.85,5595.85,
+    'Os','Osmium',6,8,6,190.233,22.59,3032.85,5011.85,'Ir','Iridium',6,9,6,192.2173,22.56,2445.85,4129.85,
+    'Pt','Platinum',6,10,6,195.0849,21.45,1768.25,3824.85,'Au','Gold',6,11,6,196.9665695,19.3,1064.18,2969.85,
+    'Hg','Mercury',5,12,6,200.5923,13.534,-38.83,356.73,'Tl','Thallium',5,13,6,204.38,11.85,303.85,1472.85,
+    'Pb','Lead',5,14,6,207.21,11.34,327.46,1748.85,'Bi','Bismuth',5,15,6,208.980401,9.78,271.55,1563.85,
+    'Po','Polonium',4,16,6,209,9.196,253.85,961.85,'At','Astatine',0,17,6,210,6.35,301.85,336.85,
+    'Rn','Radon',1,18,6,222,9.73,-71.15,-61.65,'Fr','Francium',2,1,7,223,1.87,26.85,676.85,
+    'Ra','Radium',3,2,7,226,5.5,959.85,1736.85,'Rf','Rutherfordium',6,4,7,267,23.2,2126.85,5526.85,
+    'Db','Dubnium',6,5,7,268,29.3,null,null,'Sg','Seaborgium',6,6,7,269,35,null,null,
+    'Bh','Bohrium',6,7,7,270,37.1,null,null,'Hs','Hassium',6,8,7,269,40.7,-147.15,null,
+    'Mt','Meitnerium',9,9,7,278,37.4,null,null,'Ds','Darmstadtium',9,10,7,281,34.8,null,null,
+    'Rg','Roentgenium',9,11,7,282,28.7,null,null,'Cn','Copernicium',9,12,7,285,14,null,3296.85,
+    'Nh','Nihonium',9,13,7,286,16,426.85,1156.85,'Fl','Flerovium',9,14,7,289,14,66.85,146.85,
+    'Mc','Moscovium',9,15,7,289,13.5,396.85,1126.85,'Lv','Livermorium',9,16,7,293,12.9,435.85,811.85,
+    'Ts','Tennessine',9,17,7,294,7.17,449.85,609.85,'Og','Oganesson',9,18,7,294,4.95,null,76.85,
+    'La','Lanthanum',7,3,8,138.905477,6.162,919.85,3463.85,'Ce','Cerium',7,4,8,140.1161,6.77,794.85,3442.85,
+    'Pr','Praseodymium',7,5,8,140.907662,6.77,934.85,3129.85,'Nd','Neodymium',7,6,8,144.2423,7.01,1023.85,3073.85,
+    'Pm','Promethium',7,7,8,145,7.26,1041.85,2999.85,'Sm','Samarium',7,8,8,150.362,7.52,1071.85,1899.85,
+    'Eu','Europium',7,9,8,151.9641,5.264,825.85,1528.85,'Gd','Gadolinium',7,10,8,157.253,7.9,1311.85,2999.85,
+    'Tb','Terbium',7,11,8,158.925352,8.23,1355.85,3122.85,'Dy','Dysprosium',7,12,8,162.5001,8.54,1406.85,2566.85,
+    'Ho','Holmium',7,13,8,164.930332,8.79,1460.85,2599.85,'Er','Erbium',7,14,8,167.2593,9.066,1528.85,2867.85,
+    'Tm','Thulium',7,15,8,168.934222,9.32,1544.85,1949.85,'Yb','Ytterbium',7,16,8,173.0451,6.9,823.85,1195.85,
+    'Lu','Lutetium',7,17,8,174.96681,9.841,1651.85,3401.85,'Ac','Actinium',8,3,9,227,10,1226.85,3226.85,
+    'Th','Thorium',8,4,9,232.03774,11.724,1749.85,4787.85,'Pa','Protactinium',8,5,9,231.035882,15.37,1567.85,4026.85,
+    'U','Uranium',8,6,9,238.028913,19.1,1132.15,4130.85,'Np','Neptunium',8,7,9,237,20.45,638.85,4173.85,
+    'Pu','Plutonium',8,8,9,244,19.816,639.35,3231.85,'Am','Americium',8,9,9,243,12,1175.85,2606.85,
+    'Cm','Curium',8,10,9,247,13.51,1339.85,3109.85,'Bk','Berkelium',8,11,9,247,14.78,985.85,2626.85,
+    'Cf','Californium',8,12,9,251,15.1,899.85,1469.85,'Es','Einsteinium',8,13,9,252,8.84,859.85,995.85,
+    'Fm','Fermium',8,14,9,257,null,1526.85,null,'Md','Mendelevium',8,15,9,258,null,826.85,null,
+    'No','Nobelium',8,16,9,259,null,826.85,null,'Lr','Lawrencium',8,17,9,266,null,1626.85,null,
+  ];
+  
+  const $sceneContent = document.getElementById('scene-content');
+  const $template = document.getElementById('element');
+  const elementsList = [];
+  
+  for (let i = 0, l = rawElements.length / ELEMENT_STRIDE; i < l; i++) {
+    const off = i * ELEMENT_STRIDE;
+    const $el = $template.content.cloneNode(true);
+    const $card = $el.querySelector('.element');
+    const num = i+1;
+    $card.querySelector('.element-number').textContent = num;
+    $card.querySelector('.element-symbol').textContent = rawElements[off + ELEMENT_FIELDS.SYMBOL];
+    $card.querySelector('.element-title').textContent = rawElements[off + ELEMENT_FIELDS.NAME];
+    $card.dataset.color = rawElements[off + ELEMENT_FIELDS.COLOR];
+    $card.style.gridColumn = rawElements[off + ELEMENT_FIELDS.COLUMN];
+    $card.style.gridRow = rawElements[off + ELEMENT_FIELDS.ROW];
+    $card.dataset.group = rawElements[off + ELEMENT_FIELDS.COLUMN];
+    $card.dataset.period = rawElements[off + ELEMENT_FIELDS.ROW];
+    $card.dataset.symbol = rawElements[off + ELEMENT_FIELDS.SYMBOL];
+    $card.dataset.name = rawElements[off + ELEMENT_FIELDS.NAME];
+    $card.dataset.number = num;
+    const mass = rawElements[off + ELEMENT_FIELDS.ATOMIC_MASS];
+    $card.querySelector('.element-description').innerHTML = `⚛️ ${mass} u<br>📊 density: ${rawElements[off+ELEMENT_FIELDS.DENSITY]} g/cm³<br>🔥 mp: ${rawElements[off+ELEMENT_FIELDS.MELTING] ?? 'N/A'}°C`;
+    $sceneContent.appendChild($el);
+    elementsList.push($card);
+  }
+  
+  const cards = [...elementsList];
+  const elementsLayout = createLayout($sceneContent, { properties: ['font-size'], duration: 1500, ease: 'inOutExpo' });
+  const sceneAnimatable = createAnimatable('#scene', { rotateX: 200, rotateY: 200 });
+  const pointer = { x: 0, y: 0, rotateX: 15, rotateY: 20, rx: 0, ry: 0 };
+  
+  createTimer({ onUpdate: () => {
+    pointer.rx = utils.lerp(pointer.rx, pointer.rotateX, 0.02);
+    pointer.ry = utils.lerp(pointer.ry, pointer.rotateY, 0.02);
+    sceneAnimatable.rotateX(pointer.y * pointer.rx);
+    sceneAnimatable.rotateY(pointer.x * pointer.ry);
+  }});
+  
+  // ADVANCED LAYOUT: CYLINDER
+  const transformLayout = {
+    table: () => { pointer.rotateX = 15; pointer.rotateY = 20; cards.forEach($el => { $el.style.opacity = 1; $el.style.transform = $el.classList.contains('is-expanded') ? 'translateZ(50px)' : 'translateZ(10px)'; }); },
+    sphere: () => { pointer.rotateX = 40; pointer.rotateY = 360; const radius = 300; cards.forEach(($el, i) => { const phi = Math.acos(-1 + (2*i)/cards.length); const theta = Math.sqrt(cards.length*Math.PI)*phi; const x = radius*Math.sin(phi)*Math.cos(theta); const y = radius*Math.cos(phi); const z = radius*Math.sin(phi)*Math.sin(theta); const yaw = Math.atan2(x,z); const pitch = -Math.atan2(y, Math.hypot(x,z)); $el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${yaw}rad) rotateX(${pitch}rad)`; }); },
+    helix: () => { pointer.rotateX = 30; pointer.rotateY = 300; const radius = 400; cards.forEach(($el,i)=>{ const theta=i*0.16+Math.PI; const y=-(i*3)+180; const x=radius*Math.sin(theta); const z=radius*Math.cos(theta); const yaw=Math.atan2(x,z); const pitch=-Math.atan2(y,Math.hypot(x,z)); $el.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateY(${yaw}rad) rotateX(${pitch}rad)`; }); },
+    grid: () => { pointer.rotateX = 10; pointer.rotateY = 60; const cols=5, rows=5, colGap=150, rowGap=100, depthGap=150, perLayer=cols*rows; cards.forEach(($el,i)=>{ const col=i%cols, row=Math.floor(i/cols)%rows, layer=Math.floor(i/perLayer); const x=(col-(cols-1)/2)*colGap, y=((rows-1)/2-row)*rowGap, z=layer*depthGap-200; $el.style.transform=`translate3d(${x}px,${y}px,${z}px)`; }); },
+    cylinder: () => { pointer.rotateX = 25; pointer.rotateY = 220; const radius = 480; cards.forEach(($el,i)=>{ const group = parseInt($el.dataset.group) || 1; const period = parseInt($el.dataset.period) || 1; const angle = (group - 1) * (Math.PI*2 / 18); const y = (period - 5) * 45; const x = radius * Math.sin(angle); const z = radius * Math.cos(angle); const yaw = angle; $el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${yaw}rad)`; }); }
+  };
+  
+  document.addEventListener('pointermove', e => { if(autoRotateFlag) return; const hw = window.innerWidth*.5, hh=window.innerHeight*.5; pointer.x = utils.mapRange(e.clientX-hw, -hw, hw, 1, -1); pointer.y = utils.mapRange(e.clientY-hh, -hh, hh, -1, 1); });
+  
+  // FILTER FEATURE
+  let autoRotateFlag = false;
+  let autoInterval = null;
+  function applyFilter() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const symbol = card.dataset.symbol.toLowerCase();
+      const name = card.dataset.name.toLowerCase();
+      const num = card.dataset.number;
+      const match = symbol.includes(query) || name.includes(query) || num === query || (query && num.toString() === query);
+      if (!query) { card.classList.remove('filtered-out'); visible++; }
+      else if (match) { card.classList.remove('filtered-out'); visible++; }
+      else { card.classList.add('filtered-out'); }
+    });
+    document.getElementById('elementStats').innerText = `${visible} / 118`;
+  }
+  document.getElementById('searchInput').addEventListener('input', applyFilter);
+  document.getElementById('resetFilter').addEventListener('click', () => { document.getElementById('searchInput').value = ''; applyFilter(); });
+  
+  // DETAILS PANEL
+  const panel = document.getElementById('detailsPanel');
+  const panelSymbol = document.getElementById('panelSymbol');
+  const panelContent = document.getElementById('panelContent');
+  function updateDetails(card) {
+    const symbol = card.dataset.symbol;
+    const name = card.dataset.name;
+    const number = card.dataset.number;
+    const group = card.dataset.group;
+    const period = card.dataset.period;
+    const descDiv = card.querySelector('.element-description').innerHTML;
+    panelSymbol.innerHTML = `${symbol} — ${name} <span style="font-size:0.7rem;">(#${number})</span>`;
+    panelContent.innerHTML = `<div class="prop"><span>⚛️ PERIOD/GROUP</span><span>${period} / ${group}</span></div><div class="prop"><span>📦 BLOCK</span><span>${group<=2?'s':group>=3&&group<=12?'d':group>=13?'p':'f'}</span></div><div class="element-badge">${descDiv}</div>`;
+    panel.classList.remove('hidden');
+  }
+  document.getElementById('closePanelBtn').addEventListener('click', () => panel.classList.add('hidden'));
+  function closePanel() { panel.classList.add('hidden'); }
+  
+  // LAYOUT & CLICK HANDLER (enhanced)
+  const toggles = document.querySelectorAll('.controls button.toggle');
+  document.addEventListener('click', event => {
+    const $toggle = event.target.closest('.controls button.toggle');
+    if ($toggle) {
+      toggles.forEach(btn => btn.classList.remove('is-active'));
+      $toggle.classList.add('is-active');
+      const layoutType = $toggle.id;
+      elementsLayout.update(() => {
+        cards.forEach($el => $el.classList.remove('is-expanded'));
+        $sceneContent.dataset.layout = layoutType;
+        if(transformLayout[layoutType]) transformLayout[layoutType]();
+        closePanel();
+      }, { delay: stagger([0, 600], { from: 'random' }) });
+      document.getElementById('hud-layout').textContent = 'LAYOUT: ' + layoutType.toUpperCase();
+      return;
+    }
+    const $card = event.target.closest('.element');
+    if ($card && !$card.classList.contains('filtered-out')) {
+      elementsLayout.update(() => {
+        cards.forEach(el => el.classList.remove('is-expanded'));
+        $card.classList.add('is-expanded');
+        transformLayout[$sceneContent.dataset.layout]();
+        updateDetails($card);
+      }, { ease: spring({ bounce: 0.2, duration: 350 }) });
+    } else if (!event.target.closest('.details-panel')) closePanel();
+  });
+  document.addEventListener('keydown', e => { if(e.key==='Escape') { cards.forEach(el=>el.classList.remove('is-expanded')); transformLayout[$sceneContent.dataset.layout](); closePanel(); } });
+  
+  // AUTO-ROTATE
+  const autoBtn = document.getElementById('autoRotateBtn');
+  function startAutoRotate() { if(autoInterval) clearInterval(autoInterval); autoInterval = setInterval(()=>{ if(autoRotateFlag) pointer.rotateY += 1.2; }, 50); }
+  function stopAutoRotate() { if(autoInterval) clearInterval(autoInterval); autoInterval=null; }
+  autoBtn.addEventListener('click', () => {
+    autoRotateFlag = !autoRotateFlag;
+    autoBtn.style.borderColor = autoRotateFlag ? '#39ff95' : 'var(--neon-green)';
+    autoBtn.style.color = autoRotateFlag ? '#aaffcc' : 'var(--neon-green)';
+    if(autoRotateFlag) startAutoRotate(); else stopAutoRotate();
+  });
+  
+  // Intro: random then table
+  transformLayout.random = () => { cards.forEach(c=>{ c.style.transform = `translate3d(${utils.random(-500,500)}px,${utils.random(-400,400)}px,${utils.random(-500,500)}px)`; }); };
+  transformLayout.random();
+  utils.set(cards, { opacity: 0 });
+  elementsLayout.update(() => transformLayout.table(), { delay: stagger([0, 750], { from: 'random' }) });
+  
+  // Starfield animation preserved from original
+  (function() {
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    function initStars() { stars = []; const count = Math.floor((canvas.width*canvas.height)/3800); for(let i=0;i<count;i++) stars.push({ x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:Math.random()*1.2+0.2, a:Math.random(), speed:Math.random()*0.4+0.1, hue:Math.random()<0.15?Math.random()*60+180:0 }); }
+    function draw(t) { ctx.clearRect(0,0,canvas.width,canvas.height); for(const s of stars) { const alpha=0.3+0.7*(0.5+0.5*Math.sin(t*s.speed+s.a*60)); ctx.fillStyle=s.hue?`hsla(${s.hue},80%,80%,${alpha})`:`rgba(200,220,255,${alpha*0.8})`; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill(); } requestAnimationFrame(draw); }
+    window.addEventListener('resize',()=>{ resize(); initStars(); }); resize(); initStars(); requestAnimationFrame(draw);
+  })();
+</script>
+</body>
+</html>
